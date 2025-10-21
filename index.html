@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Blue Buttons and Tabs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f3f4f6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+
+        .section h2 {
+            margin-top: 0;
+            color: #1f2937;
+        }
+
+        .btn-3d {
+            position: relative;
+            background: linear-gradient(to bottom, #87ceeb, #add8e6);
+            border: none;
+            border-radius: 8px;
+            color: #003366;
+            font-weight: bold;
+            padding: 12px 24px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+            box-shadow: 
+                0 4px 0 #5a9fc1,
+                0 6px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+            transform: translateY(0);
+            font-size: 16px;
+        }
+
+        .btn-3d:hover {
+            background: linear-gradient(to bottom, #6bb9e0, #87ceeb);
+            box-shadow: 
+                0 4px 0 #4a8db1,
+                0 6px 8px rgba(0, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-3d:active,
+        .btn-3d.active {
+            background: linear-gradient(to bottom, #5a9fc1, #6bb9e0);
+            box-shadow: 
+                0 2px 0 #3a7d9f,
+                0 3px 4px rgba(0, 0, 0, 0.2);
+            transform: translateY(2px);
+        }
+
+        .btn-3d.active:hover {
+            transform: translateY(2px);
+        }
+
+        .btn-3d::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 8px;
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.4);
+            pointer-events: none;
+        }
+
+        .btn-3d:disabled {
+            background: linear-gradient(to bottom, #d1d5db, #e5e7eb);
+            color: #9ca3af;
+            box-shadow: 
+                0 2px 0 #9ca3af,
+                0 3px 4px rgba(0, 0, 0, 0.1);
+            cursor: not-allowed;
+            transform: translateY(2px);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 0;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 100px;
+            border-radius: 8px 8px 0 0;
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .tab-content {
+            background: white;
+            border-radius: 0 8px 8px 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            min-height: 150px;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .icon-example {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 8px;
+            background: linear-gradient(to bottom right, #87ceeb, #add8e6);
+            box-shadow: 0 4px 0 #5a9fc1;
+            margin: 0 auto;
+            transition: transform 0.3s ease;
+        }
+
+        .icon-example:hover {
+            transform: scale(1.2);
+        }
+
+        .icon-example svg {
+            width: 32px;
+            height: 32px;
+            stroke: #003366;
+            transition: transform 0.3s ease;
+        }
+
+        .icon-example:hover svg {
+            transform: scale(1.1);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .btn-3d {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+
+            .tab-btn {
+                min-width: 80px;
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .section {
+                padding: 15px;
+            }
+
+            .icon-example {
+                width: 56px;
+                height: 56px;
+            }
+
+            .icon-example svg {
+                width: 28px;
+                height: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .btn-3d {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .tab-btn {
+                min-width: 60px;
+                font-size: 12px;
+            }
+
+            .btn-group {
+                gap: 8px;
+            }
+
+            .tab-container {
+                gap: 2px;
+            }
+
+            .icon-example {
+                width: 48px;
+                height: 48px;
+            }
+
+            .icon-example svg {
+                width: 24px;
+                height: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Buttons Section -->
+        <div class="section">
+            <h2>3D Blue Buttons</h2>
+            
+            <div class="btn-group">
+                <button class="btn-3d">Default</button>
+                <button class="btn-3d">Hover State</button>
+                <button class="btn-3d active">Active</button>
+                <button class="btn-3d" disabled>Disabled</button>
+            </div>
+            
+            <div class="btn-group">
+                <button class="btn-3d">Short</button>
+                <button class="btn-3d">Medium Length Button</button>
+                <button class="btn-3d">This is a very long button text</button>
+            </div>
+        </div>
+
+        <!-- Tabs Section -->
+        <div class="section">
+            <h2>3D Blue Tabs</h2>
+            
+            <div class="tab-container">
+                <button class="btn-3d tab-btn active" data-tab="tab1">Tab One</button>
+                <button class="btn-3d tab-btn" data-tab="tab2">Tab Two</button>
+                <button class="btn-3d tab-btn" data-tab="tab3">Longer Tab</button>
+                <button class="btn-3d tab-btn" data-tab="tab4">Very Long Tab Name</button>
+            </div>
+            
+            <div id="tab1" class="tab-content active">
+                <h3>Tab One Content</h3>
+                <p>This is the content for the first tab. It demonstrates the 3D effect with gradient styling.</p>
+            </div>
+            
+            <div id="tab2" class="tab-content">
+                <h3>Tab Two Content</h3>
+                <p>Switching between tabs shows the active state maintaining the blue background.</p>
+            </div>
+            
+            <div id="tab3" class="tab-content">
+                <h3>Tab Three Content</h3>
+                <p>Tabs automatically adjust to different text lengths while maintaining their 3D appearance.</p>
+            </div>
+            
+            <div id="tab4" class="tab-content">
+                <h3>Tab Four Content</h3>
+                <p>Even with very long tab names, the 3D effect and gradient styling remain consistent.</p>
+            </div>
+        </div>
+
+        <!-- Icon Example -->
+        <div class="section">
+            <h2>3D Blue Icon</h2>
+            
+            <div class="icon-example">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching functionality
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                button.classList.add('active');
+                const tabId = button.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
